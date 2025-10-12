@@ -1,4 +1,1 @@
-node_modules
-dist/
-.env
-logs
+add-service-from-template.sh
