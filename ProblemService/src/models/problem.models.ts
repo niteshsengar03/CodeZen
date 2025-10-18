@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-interface Iproblem extends mongoose.Document {
+export interface Iproblem extends mongoose.Document {
   title: string;
   description: "easy" | "medium" | "hard";
   editorial?: string;
@@ -9,7 +9,7 @@ interface Iproblem extends mongoose.Document {
   updateAt?: Date;
 }
 
-interface ItestCase extends mongoose.Document {
+export interface ItestCase extends mongoose.Document {
   input: string;
   output: string;
 }
@@ -50,5 +50,9 @@ const problemSchema = new mongoose.Schema<Iproblem>(
   },
   { timestamps: true }
 );
+
+
+problemSchema.index({ title: 1 }, { unique: true });
+problemSchema.index({ difficulty: 1 }); 
 
 export const problems = mongoose.model('problem',problemSchema)
